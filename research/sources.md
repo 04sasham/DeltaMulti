@@ -1,4 +1,4 @@
-﻿# Research Sources
+# Research Sources
 
 This file tracks sources used by the project. A source listed here does not imply that every detail has been independently verified.
 
@@ -22,6 +22,11 @@ The following repositories were cloned under `work/external/` for Milestone 1 so
 - HGSS Map Structure: https://projectpokemon.org/home/docs/gen-4/map-structure-r29/
 - Generation 4 PKM Structure: https://projectpokemon.org/home/docs/gen-4/pkm-structure-r65/
 - Pokemon NDS Save File Checksum: https://projectpokemon.org/home/docs/gen-4/pokemon-nds-save-file-checksum-r23/
+
+## Internal Research Docs
+
+- RAM Snapshot Reverse-Engineering Plan: `research/ram-snapshot-plan.md`
+- Fixture Data Policy: `research/fixture-data-policy.md`
 
 ## Local ROM Metadata
 
