@@ -17,7 +17,7 @@ async function createWindow(): Promise<void> {
     height: 680,
     minHeight: 560,
     minWidth: 540,
-    show: false,
+    show: true,
     title: "SoulSilver Online Debug Overlay",
     webPreferences: {
       contextIsolation: true,
@@ -27,11 +27,17 @@ async function createWindow(): Promise<void> {
     width: 760,
   });
 
-  window.once("ready-to-show", () => {
-    window.show();
+  window.webContents.on("did-fail-load", (_event, errorCode, errorDescription, validatedUrl) => {
+    console.error(`Overlay renderer failed to load ${validatedUrl}: ${errorCode} ${errorDescription}`);
+  });
+
+  window.webContents.on("console-message", (_event, _level, message) => {
+    console.log(`[overlay] ${message}`);
   });
 
   await window.loadFile(join(currentDirectory, "../renderer/index.html"));
+  window.show();
+  window.focus();
 }
 
 ipcMain.handle(DEBUG_STATE_CHANNEL, () => debugStateSource.read());
