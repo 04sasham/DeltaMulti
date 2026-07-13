@@ -51,3 +51,10 @@ The user-approved local ROM archive was inspected for metadata only. It was not 
 - Should write support be a custom bridge, a melonDS research harness, or guarded Action Replay plumbing?
 - Can save states provide deterministic fixtures for state-reader tests?
 - Which SoulSilver regions/revisions should be supported after `IPGE` ROM version `0x0A`?
+
+## Local melonDS RAM Export Patch
+
+- [melonDS Main RAM Export Patch](melonds-mainram-export.md)
+- [Patch file](patches/melonds-mainram-export.patch)
+
+Status: patch applies cleanly to the local melonDS clone, but this machine does not currently have the Windows melonDS build toolchain available (`cmake` and MSYS2 were not found on PATH).
