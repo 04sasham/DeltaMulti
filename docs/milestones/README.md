@@ -5,6 +5,7 @@
 - [03 - SoulSilver State Reader](03-soulsilver-state-reader.md)
 - [04 - Debug Overlay](04-debug-overlay.md)
 - [04.5 - Snapshot Diff Tool](045-snapshot-diff-tool.md)
+- [04.6 - Snapshot Candidate Analyzer](046-snapshot-candidate-analyzer.md)
 
 Related research:
 
