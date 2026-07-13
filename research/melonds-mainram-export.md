@@ -50,12 +50,11 @@ $env:SOULSILVER_ONLINE_MAINRAM_EXPORT_INTERVAL_FRAMES="6"
 
 ## Build Status On This Machine
 
-As of this checkpoint:
+MSYS2 was installed with `winget`, the UCRT64 melonDS dependencies were installed with `pacman`, and patched melonDS built successfully at:
 
-- `cmake` is not installed or not on `PATH`.
-- `msys2_shell.cmd` was not found on `PATH`.
-
-melonDS Windows build instructions require MSYS2 or an equivalent CMake/vcpkg/Qt toolchain. We need one of those before this patch can be compiled locally.
+```text
+..\work\external\melonDS\build\ucrt64-soulsilver\melonDS.exe
+```
 
 ## Why This Hook
 
@@ -68,10 +67,36 @@ The Qt/SDL frontend already has direct access to `emuInstance->nds`, and melonDS
 - It is a local research patch, not an upstream-quality melonDS feature.
 - File polling is good enough for the current overlay bridge, but later live integration should move to a cleaner IPC/shared-memory API.
 
+## Verified Local Result
+
+Patched melonDS successfully booted SoulSilver and wrote:
+
+```text
+work\local\mainram.bin
+``` 
+
+Observed size:
+
+```text
+4194304 bytes
+``` 
+
+That matches normal Nintendo DS main RAM size.
+
+## Launcher Script
+
+Use:
+
+```powershell
+.\research\scripts\launch-patched-melonds.ps1 -RomPath "C:\Users\ADMIN\Downloads\4840 - Pokemon - SoulSilver Version (v10) (E) (1).zip"
+``` 
+
+The script extracts the ROM into untracked `work\local\rom`, launches patched melonDS, and writes live main RAM to `work\local\mainram.bin`.
+
 ## Next Steps
 
-1. Install/build melonDS with the required Windows toolchain.
-2. Apply `research/patches/melonds-mainram-export.patch` to the local melonDS clone.
-3. Launch patched melonDS with `SOULSILVER_ONLINE_MAINRAM_EXPORT_PATH` set.
-4. Point the overlay at the same file with `SOULSILVER_ONLINE_RAM_SNAPSHOT_PATH`.
-5. Capture controlled movement snapshots and run the candidate analyzer to identify verified player coordinates.
+1. Keep patched melonDS running with RAM export enabled.
+2. Point the overlay at `work\local\mainram.bin` using `SOULSILVER_ONLINE_RAM_SNAPSHOT_PATH`.
+3. Capture controlled movement snapshots and run the candidate analyzer to identify verified player coordinates.
+4. Replace the fixture-compatible address map with verified SoulSilver offsets.
+
