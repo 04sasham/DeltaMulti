@@ -2,7 +2,19 @@ import type { BattleState, FacingDirection, MenuState, MovementState, SaveStateS
 
 export const DEBUG_STATE_CHANNEL = "debug-state:read";
 
-export type ConnectionState = "fixture" | "disconnected" | "connected";
+export type ConnectionState = "fixture" | "connecting" | "disconnected" | "connected";
+
+export interface DebugRemotePlayer {
+  readonly peerId: string;
+  readonly displayName: string;
+  readonly x: number;
+  readonly y: number;
+  readonly currentMap: number;
+  readonly facing: string;
+  readonly movement: string;
+  readonly isRunning: boolean;
+  readonly updatedAt: number;
+}
 
 export interface DebugOverlaySnapshot {
   readonly timestamp: number;
@@ -21,4 +33,5 @@ export interface DebugOverlaySnapshot {
     readonly menu: MenuState;
     readonly save: SaveStateStatus;
   };
+  readonly remotePlayers: readonly DebugRemotePlayer[];
 }

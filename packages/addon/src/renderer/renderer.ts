@@ -1,6 +1,6 @@
 import { BattleState, FacingDirection, MenuState, MovementState, SaveStateStatus } from "@soulsilver-online/shared";
 
-import type { DebugOverlaySnapshot } from "../main/debugStateContract.js";
+import type { DebugOverlaySnapshot, DebugRemotePlayer } from "../main/debugStateContract.js";
 import type { DebugOverlayApi } from "../main/preload.js";
 
 import "./styles.css";
@@ -20,13 +20,17 @@ const elements = {
   gameBattle: byId("gameBattle"),
   gameMenu: byId("gameMenu"),
   gameSave: byId("gameSave"),
+  localMarker: byId("localMarker"),
   playerFacing: byId("playerFacing"),
   playerMap: byId("playerMap"),
   playerMovement: byId("playerMovement"),
   playerRunning: byId("playerRunning"),
   playerX: byId("playerX"),
   playerY: byId("playerY"),
+  remoteCount: byId("remoteCount"),
+  sourceValue: byId("sourceValue"),
   updatedValue: byId("updatedValue"),
+  worldMap: byId("worldMap"),
 };
 
 let renderedFrames = 0;
@@ -50,6 +54,7 @@ function render(snapshot: DebugOverlaySnapshot): void {
   elements.connectionLabel.textContent = formatLabel(snapshot.connection);
   elements.connectionState.dataset.state = snapshot.connection;
   elements.fpsValue.textContent = Math.round(measuredFps || snapshot.fps).toString();
+  elements.sourceValue.textContent = snapshot.connection === "connected" ? "Relay" : "Fixture";
   elements.updatedValue.textContent = new Date(snapshot.timestamp).toLocaleTimeString();
 
   elements.playerX.textContent = snapshot.player.x.toString();
@@ -64,6 +69,46 @@ function render(snapshot: DebugOverlaySnapshot): void {
   elements.gameSave.textContent = formatLabel(snapshot.game.save);
 
   elements.activityPulse.style.transform = `translateX(${snapshot.player.x % 100}%)`;
+  renderWorld(snapshot);
+}
+
+function renderWorld(snapshot: DebugOverlaySnapshot): void {
+  elements.remoteCount.textContent = snapshot.remotePlayers.length.toString();
+  setMarkerPosition(elements.localMarker, snapshot.player.x, snapshot.player.y);
+  elements.localMarker.dataset.facing = snapshot.player.facing;
+
+  for (const marker of Array.from(elements.worldMap.querySelectorAll(".remote"))) {
+    marker.remove();
+  }
+
+  for (const remote of snapshot.remotePlayers) {
+    if (remote.currentMap !== snapshot.player.currentMap) {
+      continue;
+    }
+
+    const marker = document.createElement("span");
+    marker.className = "player-marker remote";
+    marker.title = remote.displayName;
+    marker.dataset.facing = remote.facing;
+    marker.textContent = initials(remote);
+    setMarkerPosition(marker, remote.x, remote.y);
+    elements.worldMap.append(marker);
+  }
+}
+
+function setMarkerPosition(marker: HTMLElement, x: number, y: number): void {
+  const normalizedX = clamp(((x % 64) / 63) * 100, 2, 98);
+  const normalizedY = clamp(((y % 48) / 47) * 100, 4, 96);
+  marker.style.left = `${normalizedX}%`;
+  marker.style.top = `${normalizedY}%`;
+}
+
+function initials(remote: DebugRemotePlayer): string {
+  return remote.displayName.trim().slice(0, 2).toUpperCase() || "P";
+}
+
+function clamp(value: number, minimum: number, maximum: number): number {
+  return Math.min(maximum, Math.max(minimum, value));
 }
 
 async function refresh(): Promise<void> {
@@ -111,6 +156,19 @@ function createBrowserFixtureApi(): DebugOverlayApi {
           x: 40 + (elapsedFrames % 24),
           y: 18 + (Math.floor(elapsedFrames / 20) % 12),
         },
+        remotePlayers: [
+          {
+            currentMap: 1001 + (Math.floor(elapsedFrames / 240) % 3),
+            displayName: "Fixture B",
+            facing: FacingDirection.Left,
+            isRunning: false,
+            movement: MovementState.Walking,
+            peerId: "fixture-b",
+            updatedAt: Date.now(),
+            x: 18 + (elapsedFrames % 20),
+            y: 30,
+          },
+        ],
         timestamp: Date.now(),
       } satisfies DebugOverlaySnapshot;
     },
@@ -133,3 +191,4 @@ void refresh();
 window.setInterval(() => {
   void refresh();
 }, 250);
+

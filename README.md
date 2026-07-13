@@ -2,11 +2,11 @@
 
 Experimental research project for exploring whether Pokemon SoulSilver can support a real-time multiplayer layer when run through Delta Emulator.
 
-This repository is intentionally milestone-driven. Milestone 1 is documentation-only research. Later milestones must compile and pass tests before the project moves forward.
+This repository is intentionally milestone-driven. Milestone 1 is documentation-only research. Each milestone must compile and pass tests before the project moves forward.
 
 ## Status
 
-Current milestone: Milestone 1 - Research.
+Current milestone: Milestone 6 - Networking Layer / overlay multiplayer prototype.
 
 No emulator hooks, memory addresses, ROM internals, or Delta APIs are assumed unless they are verified and documented.
 
@@ -44,4 +44,19 @@ tests/     Cross-package tests once code exists.
 
 ## Research Entry Point
 
-Start with [Milestone 1 Research](docs/milestones/01-research.md).
+Start with [Milestone 1 Research](docs/milestones/01-research.md), then see [Milestone 6 Networking Layer](docs/milestones/06-networking-layer.md) for the current two-client overlay prototype.
+
+## Running The Relay Prototype
+
+```powershell
+corepack pnpm --filter @soulsilver-online/server start
+```
+
+Then launch one or more overlay clients:
+
+```powershell
+$env:SOULSILVER_ONLINE_DISPLAY_NAME="Player A"
+corepack pnpm --filter @soulsilver-online/addon start
+```
+
+The current prototype shows remote players in the Electron overlay map using fixture-backed local state. It does not yet inject remote players into SoulSilver itself.

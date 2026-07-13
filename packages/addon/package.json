@@ -14,7 +14,9 @@
     "typecheck": "tsc --noEmit -p tsconfig.main.json && tsc --noEmit -p tsconfig.renderer.json"
   },
   "dependencies": {
-    "@soulsilver-online/shared": "workspace:*"
+    "@soulsilver-online/shared": "workspace:*",
+    "@types/ws": "^8.18.1",
+    "ws": "^8.18.3"
   },
   "devDependencies": {
     "electron": "^39.2.6",

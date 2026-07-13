@@ -30,6 +30,7 @@ body {
 
 .topbar,
 .status-strip,
+.world-panel,
 .panel {
   border: 1px solid rgba(237, 242, 247, 0.12);
   background: rgba(17, 24, 31, 0.86);
@@ -90,12 +91,14 @@ h2 {
   box-shadow: 0 0 16px rgba(143, 210, 255, 0.9);
 }
 
-.connection[data-state="disconnected"] {
+.connection[data-state="disconnected"],
+.connection[data-state="connecting"] {
   border-color: rgba(255, 108, 108, 0.42);
   color: #ffd1d1;
 }
 
-.connection[data-state="disconnected"] .connection-dot {
+.connection[data-state="disconnected"] .connection-dot,
+.connection[data-state="connecting"] .connection-dot {
   background: #ff6c6c;
   box-shadow: 0 0 16px rgba(255, 108, 108, 0.8);
 }
@@ -128,6 +131,92 @@ dd {
   color: #f8fbff;
   font-size: 20px;
   font-weight: 800;
+}
+
+
+.world-panel {
+  padding: 16px;
+}
+
+.world-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.world-header span {
+  color: #92a4b5;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.world-map {
+  position: relative;
+  overflow: hidden;
+  height: 170px;
+  border: 1px solid rgba(237, 242, 247, 0.1);
+  background:
+    linear-gradient(rgba(143, 210, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 210, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(68, 115, 82, 0.55), rgba(42, 77, 91, 0.72));
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+
+.player-marker {
+  position: absolute;
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border: 2px solid rgba(16, 20, 24, 0.82);
+  border-radius: 50%;
+  color: #101418;
+  font-size: 10px;
+  font-weight: 900;
+  transform: translate(-50%, -50%);
+  transition: left 180ms linear, top 180ms linear;
+}
+
+.player-marker::after {
+  position: absolute;
+  top: -7px;
+  width: 0;
+  height: 0;
+  border-right: 5px solid transparent;
+  border-bottom: 6px solid currentColor;
+  border-left: 5px solid transparent;
+  content: "";
+}
+
+.player-marker[data-facing="down"]::after {
+  top: auto;
+  bottom: -7px;
+  rotate: 180deg;
+}
+
+.player-marker[data-facing="left"]::after {
+  top: 8px;
+  left: -9px;
+  rotate: -90deg;
+}
+
+.player-marker[data-facing="right"]::after {
+  top: 8px;
+  right: -9px;
+  rotate: 90deg;
+}
+
+.player-marker.local {
+  background: #f9d976;
+  box-shadow: 0 0 18px rgba(249, 217, 118, 0.52);
+}
+
+.player-marker.remote {
+  background: #8fd2ff;
+  box-shadow: 0 0 18px rgba(143, 210, 255, 0.45);
 }
 
 .panel-grid {
@@ -210,3 +299,6 @@ dd {
     border-left: 0;
   }
 }
+
+
+

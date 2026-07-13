@@ -3,17 +3,19 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { DEBUG_STATE_CHANNEL } from "./debugStateContract.js";
-import { FixtureDebugStateSource } from "./fixtureDebugStateSource.js";
+import { MultiplayerDebugStateSource } from "./multiplayerDebugStateSource.js";
 
 const currentDirectory = dirname(fileURLToPath(import.meta.url));
-const debugStateSource = new FixtureDebugStateSource();
+const relayUrl = process.env.SOULSILVER_ONLINE_RELAY_URL ?? "ws://127.0.0.1:3979";
+const displayName = process.env.SOULSILVER_ONLINE_DISPLAY_NAME ?? `Player-${process.pid}`;
+const debugStateSource = new MultiplayerDebugStateSource(relayUrl, displayName);
 
 async function createWindow(): Promise<void> {
   const window = new BrowserWindow({
     alwaysOnTop: true,
     backgroundColor: "#101418",
-    height: 560,
-    minHeight: 460,
+    height: 680,
+    minHeight: 560,
     minWidth: 540,
     show: false,
     title: "SoulSilver Online Debug Overlay",
@@ -22,7 +24,7 @@ async function createWindow(): Promise<void> {
       nodeIntegration: false,
       preload: join(currentDirectory, "preload.js"),
     },
-    width: 720,
+    width: 760,
   });
 
   window.once("ready-to-show", () => {

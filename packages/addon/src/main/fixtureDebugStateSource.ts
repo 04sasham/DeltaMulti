@@ -48,6 +48,7 @@ export class FixtureDebugStateSource {
         x: requireKnown(state.player.x),
         y: requireKnown(state.player.y),
       },
+      remotePlayers: [],
       timestamp: Date.now(),
     };
   }
@@ -101,3 +102,5 @@ function requireKnown<TValue>(stateValue: StateValue<TValue>): TValue {
 
   return stateValue.value;
 }
+
+
