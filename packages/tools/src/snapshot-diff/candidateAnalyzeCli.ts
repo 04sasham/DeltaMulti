@@ -8,7 +8,8 @@ async function main(): Promise<void> {
     throw new Error("Usage: candidate-analyze <manifest.json>");
   }
 
-  const manifest = parseCandidateAnalyzeManifest(await readFile(manifestPath, "utf8"));
+  const manifestJson = (await readFile(manifestPath, "utf8")).replace(/^\uFEFF/, "");
+  const manifest = parseCandidateAnalyzeManifest(manifestJson);
   const result = await analyzeCandidateManifest(manifestPath, manifest, async (path) => readFile(path));
 
   console.log(JSON.stringify(result, null, 2));
@@ -19,3 +20,4 @@ main().catch((error: unknown) => {
   console.error(message);
   process.exitCode = 1;
 });
+

@@ -109,9 +109,12 @@ $manifest = [ordered]@{
 }
 
 $manifestPath = Join-Path $experimentDir "manifest.json"
-$manifest | ConvertTo-Json -Depth 8 | Set-Content -Path $manifestPath -Encoding utf8
+$manifestJson = $manifest | ConvertTo-Json -Depth 8
+$utf8NoBom = [System.Text.UTF8Encoding]::new($false)
+[System.IO.File]::WriteAllText($manifestPath, $manifestJson, $utf8NoBom)
 
 Write-Host "Manifest written: $manifestPath"
 Write-Host "Run analyzer:"
 Write-Host "corepack pnpm --filter @soulsilver-online/tools candidate-analyze `"$manifestPath`""
+
 
