@@ -1,0 +1,9 @@
+{
+  "name": "@soulsilver-online/addon",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "echo \"addon: documentation-only milestone\""
+  }
+}

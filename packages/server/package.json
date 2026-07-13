@@ -1,0 +1,9 @@
+{
+  "name": "@soulsilver-online/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "echo \"server: documentation-only milestone\""
+  }
+}

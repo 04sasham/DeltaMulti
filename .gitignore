@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Environment
+.env
+.env.*
+
+# Local ROM/research artifacts
+rom/*
+!rom/.gitkeep
+*.nds
+*.srl
+*.sav
+*.dsv
+*.state
+*.zip
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

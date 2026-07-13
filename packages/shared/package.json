@@ -1,0 +1,9 @@
+{
+  "name": "@soulsilver-online/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "echo \"shared: documentation-only milestone\""
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "soulsilver-online",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Research-first multiplayer foundation for Pokemon SoulSilver through emulator integration.",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "check": "pnpm -r check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "eslint": "^9.18.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  }
+}

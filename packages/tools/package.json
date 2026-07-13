@@ -1,0 +1,9 @@
+{
+  "name": "@soulsilver-online/tools",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "echo \"tools: documentation-only milestone\""
+  }
+}
