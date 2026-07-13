@@ -2,17 +2,22 @@ import type { DebugOverlaySnapshot } from "./debugStateContract.js";
 import { FixtureDebugStateSource } from "./fixtureDebugStateSource.js";
 import { MultiplayerDebugClient } from "./multiplayerDebugClient.js";
 
-export class MultiplayerDebugStateSource {
-  private readonly fixtureSource = new FixtureDebugStateSource();
-  private readonly client: MultiplayerDebugClient;
+export interface LocalDebugStateSource {
+  read(): DebugOverlaySnapshot;
+}
 
-  public constructor(url: string, displayName: string) {
+export class MultiplayerDebugStateSource {
+  private readonly client: MultiplayerDebugClient;
+  private readonly localSource: LocalDebugStateSource;
+
+  public constructor(url: string, displayName: string, localSource: LocalDebugStateSource = new FixtureDebugStateSource()) {
     this.client = new MultiplayerDebugClient(url, displayName);
+    this.localSource = localSource;
     this.client.start();
   }
 
   public read(): DebugOverlaySnapshot {
-    const snapshot = this.fixtureSource.read();
+    const snapshot = this.localSource.read();
     this.client.publish(snapshot);
 
     return {

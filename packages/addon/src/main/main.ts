@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 
 import { DEBUG_STATE_CHANNEL, type DebugOverlaySnapshot } from "./debugStateContract.js";
 import { FixtureDebugStateSource } from "./fixtureDebugStateSource.js";
+import { SnapshotDebugStateSource } from "./snapshotDebugStateSource.js";
 import { MultiplayerDebugStateSource } from "./multiplayerDebugStateSource.js";
 
 const currentDirectory = dirname(fileURLToPath(import.meta.url));
@@ -12,7 +13,19 @@ const logDirectory = resolve(currentDirectory, "../../../../work/local");
 const logPath = join(logDirectory, "overlay.log");
 const relayUrl = process.env.SOULSILVER_ONLINE_RELAY_URL ?? "ws://127.0.0.1:3979";
 const displayName = process.env.SOULSILVER_ONLINE_DISPLAY_NAME ?? `Player-${process.pid}`;
-let debugStateSource: { read(): DebugOverlaySnapshot } = new FixtureDebugStateSource();
+const snapshotPath = process.env.SOULSILVER_ONLINE_RAM_SNAPSHOT_PATH;
+const addressMapPath = process.env.SOULSILVER_ONLINE_ADDRESS_MAP_PATH;
+let debugStateSource: { read(): DebugOverlaySnapshot } = createLocalStateSource();
+
+function createLocalStateSource(): { read(): DebugOverlaySnapshot } {
+  if (snapshotPath !== undefined && snapshotPath.length > 0) {
+    return addressMapPath === undefined || addressMapPath.length === 0
+      ? new SnapshotDebugStateSource({ snapshotPath })
+      : new SnapshotDebugStateSource({ addressMapPath, snapshotPath });
+  }
+
+  return new FixtureDebugStateSource();
+}
 
 function log(message: string): void {
   const line = `[${new Date().toISOString()}] ${message}\n`;
@@ -26,7 +39,7 @@ async function createWindow(): Promise<void> {
   log(`creating BrowserWindow displayName=${displayName} relayUrl=${relayUrl}`);
   log(`rendererPath=${rendererPath}`);
 
-  debugStateSource = new MultiplayerDebugStateSource(relayUrl, displayName);
+  debugStateSource = new MultiplayerDebugStateSource(relayUrl, displayName, createLocalStateSource());
 
   const window = new BrowserWindow({
     alwaysOnTop: true,
@@ -106,3 +119,5 @@ app.on("window-all-closed", () => {
     app.quit();
   }
 });
+
+
