@@ -58,3 +58,8 @@ The user-approved local ROM archive was inspected for metadata only. It was not 
 - [Patch file](patches/melonds-mainram-export.patch)
 
 Status: patch applies cleanly to the local melonDS clone, but this machine does not currently have the Windows melonDS build toolchain available (`cmake` and MSYS2 were not found on PATH).
+
+## Local RAM Scenario Capture
+
+- [RAM Scenario Capture Workflow](ram-scenario-capture.md)
+- [Capture script](scripts/capture-ram-scenarios.ps1)
