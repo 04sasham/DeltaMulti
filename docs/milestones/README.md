@@ -2,3 +2,4 @@
 
 - [01 - Research](01-research.md)
 - [02 - Memory Inspection Framework](02-memory-inspection.md)
+- [03 - SoulSilver State Reader](03-soulsilver-state-reader.md)
