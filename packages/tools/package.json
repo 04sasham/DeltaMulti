@@ -5,6 +5,7 @@
   "type": "module",
   "bin": {
     "candidate-analyze": "./dist/snapshot-diff/candidateAnalyzeCli.js",
+    "ram-watch": "./dist/ram-watch/cli.js",
     "snapshot-diff": "./dist/snapshot-diff/cli.js"
   },
   "scripts": {
