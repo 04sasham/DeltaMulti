@@ -17,5 +17,5 @@
     "types": ["node", "electron"],
     "verbatimModuleSyntax": true
   },
-  "include": ["src/main/**/*.ts"]
+  "include": ["src/main/**/*.ts", "src/main/**/*.cts"]
 }

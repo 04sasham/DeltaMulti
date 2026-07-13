@@ -16,6 +16,10 @@ export interface DebugRemotePlayer {
   readonly updatedAt: number;
 }
 
+export interface DebugOverlayApi {
+  readDebugState(): Promise<DebugOverlaySnapshot>;
+}
+
 export interface DebugOverlaySnapshot {
   readonly timestamp: number;
   readonly fps: number;

@@ -54,7 +54,7 @@ async function createWindow(): Promise<void> {
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
-      preload: join(currentDirectory, "preload.js"),
+      preload: join(currentDirectory, "preload.cjs"),
     },
     width: 760,
   });

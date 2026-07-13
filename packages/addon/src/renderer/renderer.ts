@@ -1,7 +1,6 @@
 import { BattleState, FacingDirection, MenuState, MovementState, SaveStateStatus } from "@soulsilver-online/shared";
 
-import type { DebugOverlaySnapshot, DebugRemotePlayer } from "../main/debugStateContract.js";
-import type { DebugOverlayApi } from "../main/preload.js";
+import type { DebugOverlayApi, DebugOverlaySnapshot, DebugRemotePlayer } from "../main/debugStateContract.js";
 
 import "./styles.css";
 
