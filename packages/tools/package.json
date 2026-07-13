@@ -3,7 +3,16 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "snapshot-diff": "./dist/snapshot-diff/cli.js"
+  },
   "scripts": {
-    "check": "echo \"tools: documentation-only milestone\""
+    "build": "tsc -p tsconfig.build.json",
+    "check": "npm run typecheck && npm run test && npm run build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@soulsilver-online/shared": "workspace:*"
   }
 }

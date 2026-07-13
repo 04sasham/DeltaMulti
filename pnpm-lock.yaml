@@ -44,7 +44,11 @@ importers:
 
   packages/shared: {}
 
-  packages/tools: {}
+  packages/tools:
+    dependencies:
+      '@soulsilver-online/shared':
+        specifier: workspace:*
+        version: link:../shared
 
 packages:
 
