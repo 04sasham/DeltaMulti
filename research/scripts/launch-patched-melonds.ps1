@@ -4,16 +4,28 @@ param(
 
   [string]$ZipEntry = "4840 - Pokemon - SoulSilver Version (v10) (E).nds",
 
-  [string]$ProjectRoot = (Resolve-Path "$PSScriptRoot\..\..").Path,
+  [string]$ProjectRoot = "",
 
-  [string]$MelonDsExe = (Resolve-Path "$PSScriptRoot\..\..\..\work\external\melonDS\build\ucrt64-soulsilver\melonDS.exe").Path,
+  [string]$MelonDsExe = "",
 
-  [string]$RamExportPath = (Join-Path $ProjectRoot "work\local\mainram.bin"),
+  [string]$RamExportPath = "",
 
   [int]$ExportIntervalFrames = 6
 )
 
 $ErrorActionPreference = "Stop"
+
+if ([string]::IsNullOrWhiteSpace($ProjectRoot)) {
+  $ProjectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
+}
+
+if ([string]::IsNullOrWhiteSpace($MelonDsExe)) {
+  $MelonDsExe = (Resolve-Path (Join-Path $PSScriptRoot "..\..\..\work\external\melonDS\build\ucrt64-soulsilver\melonDS.exe")).Path
+}
+
+if ([string]::IsNullOrWhiteSpace($RamExportPath)) {
+  $RamExportPath = Join-Path $ProjectRoot "work\local\mainram.bin"
+}
 
 $romToLaunch = $RomPath
 if ([System.IO.Path]::GetExtension($RomPath).Equals(".zip", [System.StringComparison]::OrdinalIgnoreCase)) {
@@ -35,13 +47,18 @@ if ([System.IO.Path]::GetExtension($RomPath).Equals(".zip", [System.StringCompar
   }
 }
 
+$melonDsDirectory = Split-Path -Path $MelonDsExe -Parent
+if ([string]::IsNullOrWhiteSpace($melonDsDirectory)) {
+  throw "Could not determine melonDS working directory from: $MelonDsExe"
+}
+
 New-Item -ItemType Directory -Force (Split-Path $RamExportPath) | Out-Null
 $env:PATH = "C:\msys64\ucrt64\bin;C:\msys64\usr\bin;$env:PATH"
 $env:SOULSILVER_ONLINE_MAINRAM_EXPORT_PATH = $RamExportPath
 $env:SOULSILVER_ONLINE_MAINRAM_EXPORT_INTERVAL_FRAMES = $ExportIntervalFrames.ToString()
 
 $arguments = "`"$romToLaunch`""
-Start-Process -FilePath $MelonDsExe -ArgumentList $arguments -WorkingDirectory (Split-Path $MelonDsExe)
+Start-Process -FilePath $MelonDsExe -ArgumentList $arguments -WorkingDirectory $melonDsDirectory
 
 Write-Host "Started patched melonDS"
 Write-Host "ROM: $romToLaunch"
