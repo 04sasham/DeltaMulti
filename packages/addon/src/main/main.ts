@@ -3,7 +3,8 @@ import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { DEBUG_STATE_CHANNEL } from "./debugStateContract.js";
+import { DEBUG_STATE_CHANNEL, type DebugOverlaySnapshot } from "./debugStateContract.js";
+import { FixtureDebugStateSource } from "./fixtureDebugStateSource.js";
 import { MultiplayerDebugStateSource } from "./multiplayerDebugStateSource.js";
 
 const currentDirectory = dirname(fileURLToPath(import.meta.url));
@@ -11,7 +12,7 @@ const logDirectory = resolve(currentDirectory, "../../../../work/local");
 const logPath = join(logDirectory, "overlay.log");
 const relayUrl = process.env.SOULSILVER_ONLINE_RELAY_URL ?? "ws://127.0.0.1:3979";
 const displayName = process.env.SOULSILVER_ONLINE_DISPLAY_NAME ?? `Player-${process.pid}`;
-const debugStateSource = new MultiplayerDebugStateSource(relayUrl, displayName);
+let debugStateSource: { read(): DebugOverlaySnapshot } = new FixtureDebugStateSource();
 
 function log(message: string): void {
   const line = `[${new Date().toISOString()}] ${message}\n`;
@@ -24,6 +25,8 @@ async function createWindow(): Promise<void> {
   const rendererPath = join(currentDirectory, "../renderer/index.html");
   log(`creating BrowserWindow displayName=${displayName} relayUrl=${relayUrl}`);
   log(`rendererPath=${rendererPath}`);
+
+  debugStateSource = new MultiplayerDebugStateSource(relayUrl, displayName);
 
   const window = new BrowserWindow({
     alwaysOnTop: true,
@@ -78,10 +81,17 @@ process.on("unhandledRejection", (reason) => {
 
 ipcMain.handle(DEBUG_STATE_CHANNEL, () => debugStateSource.read());
 
-log("waiting for app ready");
-await app.whenReady();
-log("app ready");
-await createWindow();
+log(`main loaded app.isReady=${app.isReady()}`);
+
+app.once("ready", () => {
+  log("app ready event");
+  void createWindow();
+});
+
+if (app.isReady()) {
+  log("app was already ready");
+  void createWindow();
+}
 
 app.on("activate", () => {
   log("app activate");
@@ -96,4 +106,3 @@ app.on("window-all-closed", () => {
     app.quit();
   }
 });
-
