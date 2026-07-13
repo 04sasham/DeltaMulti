@@ -3,7 +3,21 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "main": "dist/main/main.js",
   "scripts": {
-    "check": "echo \"addon: documentation-only milestone\""
+    "build": "npm run build:main && npm run build:renderer",
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "check": "npm run typecheck && npm run build",
+    "dev:renderer": "vite --host 127.0.0.1",
+    "start": "npm run build && electron dist/main/main.js",
+    "typecheck": "tsc --noEmit -p tsconfig.main.json && tsc --noEmit -p tsconfig.renderer.json"
+  },
+  "dependencies": {
+    "@soulsilver-online/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "electron": "^39.2.6",
+    "vite": "^7.2.7"
   }
 }

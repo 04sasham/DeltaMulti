@@ -3,14 +3,14 @@ import type { MemoryAddress } from "../memory/index.js";
 export const SOULSILVER_GAME_CODE = "IPGE";
 export const SOULSILVER_ROM_VERSION = 0x0a;
 
-export const enum FacingDirection {
+export enum FacingDirection {
   Down = "down",
   Up = "up",
   Left = "left",
   Right = "right",
 }
 
-export const enum MovementState {
+export enum MovementState {
   Idle = "idle",
   Walking = "walking",
   Running = "running",
@@ -20,21 +20,21 @@ export const enum MovementState {
   Unknown = "unknown",
 }
 
-export const enum BattleState {
+export enum BattleState {
   NotInBattle = "notInBattle",
   InBattle = "inBattle",
   Transitioning = "transitioning",
   Unknown = "unknown",
 }
 
-export const enum MenuState {
+export enum MenuState {
   Closed = "closed",
   Open = "open",
   Dialog = "dialog",
   Unknown = "unknown",
 }
 
-export const enum SaveStateStatus {
+export enum SaveStateStatus {
   Idle = "idle",
   Saving = "saving",
   Loading = "loading",
@@ -74,7 +74,7 @@ export interface SoulSilverRuntimeState {
   readonly game: GameState;
 }
 
-export const enum MemoryReadWidth {
+export enum MemoryReadWidth {
   Uint8 = 1,
   Uint16 = 2,
   Uint32 = 4,

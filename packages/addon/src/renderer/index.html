@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SoulSilver Online Debug Overlay</title>
+  </head>
+  <body>
+    <main class="overlay-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SoulSilver Online</p>
+          <h1>Debug Overlay</h1>
+        </div>
+        <div class="connection" data-state="fixture" id="connectionState">
+          <span class="connection-dot"></span>
+          <span id="connectionLabel">Fixture</span>
+        </div>
+      </header>
+
+      <section class="status-strip" aria-label="Runtime status">
+        <div>
+          <span>FPS</span>
+          <strong id="fpsValue">--</strong>
+        </div>
+        <div>
+          <span>Updated</span>
+          <strong id="updatedValue">--</strong>
+        </div>
+        <div>
+          <span>Source</span>
+          <strong>Fixture</strong>
+        </div>
+      </section>
+
+      <section class="panel-grid" aria-label="Debug values">
+        <section class="panel">
+          <h2>Player</h2>
+          <dl class="value-grid">
+            <div><dt>X</dt><dd id="playerX">--</dd></div>
+            <div><dt>Y</dt><dd id="playerY">--</dd></div>
+            <div><dt>Map</dt><dd id="playerMap">--</dd></div>
+            <div><dt>Facing</dt><dd id="playerFacing">--</dd></div>
+            <div><dt>Movement</dt><dd id="playerMovement">--</dd></div>
+            <div><dt>Running</dt><dd id="playerRunning">--</dd></div>
+          </dl>
+        </section>
+
+        <section class="panel">
+          <h2>Game</h2>
+          <dl class="value-grid">
+            <div><dt>Battle</dt><dd id="gameBattle">--</dd></div>
+            <div><dt>Menu</dt><dd id="gameMenu">--</dd></div>
+            <div><dt>Save</dt><dd id="gameSave">--</dd></div>
+          </dl>
+        </section>
+      </section>
+
+      <footer class="timeline" aria-label="Update activity">
+        <div class="timeline-track"><span id="activityPulse"></span></div>
+      </footer>
+    </main>
+    <script type="module" src="./renderer.ts"></script>
+  </body>
+</html>

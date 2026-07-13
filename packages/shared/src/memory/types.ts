@@ -8,13 +8,13 @@ export type Uint16 = Brand<number, "Uint16">;
 
 export type Uint32 = Brand<number, "Uint32">;
 
-export const enum AddressSpace {
+export enum AddressSpace {
   RawMainRamOffset = "rawMainRamOffset",
   Arm9Bus = "arm9Bus",
   Arm7Bus = "arm7Bus",
 }
 
-export const enum MemoryAccess {
+export enum MemoryAccess {
   ReadOnly = "readOnly",
   ReadWrite = "readWrite",
 }
