@@ -1,0 +1,20 @@
+{
+  "rom": {
+    "gameCode": "IPGE",
+    "version": "0x0A",
+    "region": "E"
+  },
+  "emulator": {
+    "memorySource": "patched melonDS main RAM export",
+    "addressSpace": "RawMainRamOffset"
+  },
+  "notes": [
+    "Candidate local player tile coordinates verified by one-tile east, south, west, and north RAM captures on 2026-07-13.",
+    "Only player.x and player.y are promoted here. Other fields remain intentionally omitted until researched."
+  ],
+  "player": {
+    "x": { "kind": "resolved", "address": 1942910, "width": 2 },
+    "y": { "kind": "resolved", "address": 1942918, "width": 2 }
+  },
+  "game": {}
+}

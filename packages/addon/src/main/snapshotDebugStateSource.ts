@@ -2,9 +2,14 @@ import { readFileSync } from "node:fs";
 
 import {
   AddressSpace,
+  BattleState,
+  FacingDirection,
   FixtureMemoryProvider,
   MemoryAccess,
   MemoryReadWidth,
+  MenuState,
+  MovementState,
+  SaveStateStatus,
   SoulSilverStateReader,
   memoryAddress,
   resolvedAddress,
@@ -43,17 +48,17 @@ export class SnapshotDebugStateSource {
       connection: "fixture",
       fps: 60,
       game: {
-        battle: requireKnown(state.game.battle),
-        menu: requireKnown(state.game.menu),
-        save: requireKnown(state.game.save),
+        battle: knownOrDefault(state.game.battle, BattleState.Unknown),
+        menu: knownOrDefault(state.game.menu, MenuState.Unknown),
+        save: knownOrDefault(state.game.save, SaveStateStatus.Idle),
       },
       player: {
-        currentMap: requireKnown(state.player.currentMap),
-        facing: requireKnown(state.player.facing),
-        isRunning: requireKnown(state.player.isRunning),
-        movement: requireKnown(state.player.movement),
-        x: requireKnown(state.player.x),
-        y: requireKnown(state.player.y),
+        currentMap: knownOrDefault(state.player.currentMap, 0),
+        facing: knownOrDefault(state.player.facing, FacingDirection.Down),
+        isRunning: knownOrDefault(state.player.isRunning, false),
+        movement: knownOrDefault(state.player.movement, MovementState.Unknown),
+        x: knownOrDefault(state.player.x, 0),
+        y: knownOrDefault(state.player.y, 0),
       },
       remotePlayers: [],
       timestamp: Date.now(),
@@ -87,12 +92,12 @@ function readAddressMap(path: string): SoulSilverAddressMap {
 function parseAddressField(root: Record<string, unknown>, group: "game" | "player", field: string): AddressField {
   const groupValue = root[group];
   if (!isRecord(groupValue)) {
-    throw new Error(`Address map is missing ${group}.${field}`);
+    return unresolvedAddressField(group, field);
   }
 
   const value = groupValue[field];
   if (!isRecord(value)) {
-    throw new Error(`Address map is missing ${group}.${field}`);
+    return unresolvedAddressField(group, field);
   }
 
   if (value.kind === "unresolved") {
@@ -108,6 +113,14 @@ function parseAddressField(root: Record<string, unknown>, group: "game" | "playe
   }
 
   throw new Error(`Address map field must be resolved or unresolved: ${group}.${field}`);
+}
+
+function unresolvedAddressField(group: "game" | "player", field: string): AddressField {
+  return {
+    kind: "unresolved",
+    reason: "Address map omitted this field because it is not verified yet.",
+    topic: `${group} ${field}`,
+  };
 }
 
 function readWidth(value: Record<string, unknown>, label: string): MemoryReadWidth {
@@ -160,9 +173,9 @@ function createFixtureCompatibleAddressMap(): SoulSilverAddressMap {
   };
 }
 
-function requireKnown<TValue>(stateValue: StateValue<TValue>): TValue {
+function knownOrDefault<TValue>(stateValue: StateValue<TValue>, fallback: TValue): TValue {
   if (stateValue.kind === "researchRequired") {
-    throw new Error(`Snapshot state requires research: ${stateValue.topic}`);
+    return fallback;
   }
 
   return stateValue.value;
