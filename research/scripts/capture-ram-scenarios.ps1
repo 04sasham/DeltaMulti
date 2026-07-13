@@ -115,6 +115,7 @@ $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 
 Write-Host "Manifest written: $manifestPath"
 Write-Host "Run analyzer:"
-Write-Host "corepack pnpm --filter @soulsilver-online/tools candidate-analyze `"$manifestPath`""
+Write-Host "node packages\\tools\\dist\\snapshot-diff\\candidateAnalyzeCli.js `"$manifestPath`""
+
 
 
