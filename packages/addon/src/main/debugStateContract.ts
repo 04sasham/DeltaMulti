@@ -3,6 +3,7 @@ import type { BattleState, FacingDirection, MenuState, MovementState, SaveStateS
 export const DEBUG_STATE_CHANNEL = "debug-state:read";
 
 export type ConnectionState = "fixture" | "connecting" | "disconnected" | "connected";
+export type DebugStateSourceKind = "fixture" | "ramSnapshot";
 
 export interface DebugRemotePlayer {
   readonly peerId: string;
@@ -24,6 +25,7 @@ export interface DebugOverlaySnapshot {
   readonly timestamp: number;
   readonly fps: number;
   readonly connection: ConnectionState;
+  readonly source: DebugStateSourceKind;
   readonly player: {
     readonly x: number;
     readonly y: number;

@@ -46,6 +46,7 @@ export class SnapshotDebugStateSource {
 
     return {
       connection: "fixture",
+      source: "ramSnapshot",
       fps: 60,
       game: {
         battle: knownOrDefault(state.game.battle, BattleState.Unknown),

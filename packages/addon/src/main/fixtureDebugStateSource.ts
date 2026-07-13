@@ -34,6 +34,7 @@ export class FixtureDebugStateSource {
     const state = this.reader.readState();
     return {
       connection: "fixture",
+      source: "fixture",
       fps: 60,
       game: {
         battle: requireKnown(state.game.battle),
