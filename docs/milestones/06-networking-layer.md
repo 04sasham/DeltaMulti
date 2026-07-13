@@ -70,6 +70,15 @@ corepack pnpm --filter @soulsilver-online/addon start
 ```
 
 Both clients should show `connected` and render a remote marker when they are on the same fixture map.
+Start a receive-only spectator overlay:
+
+```powershell
+$env:SOULSILVER_ONLINE_DISPLAY_NAME="Spectator"
+$env:SOULSILVER_ONLINE_PUBLISH_LOCAL_STATE="0"
+corepack pnpm --filter @soulsilver-online/addon start
+```
+
+The spectator still connects to the relay and renders remote players, but it does not publish its local fixture position. This keeps fixture movement from masquerading as another real player while RAM-backed state is being tested.
 
 ## Verification
 

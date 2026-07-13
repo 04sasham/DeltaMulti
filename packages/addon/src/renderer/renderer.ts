@@ -81,7 +81,7 @@ function renderWorld(snapshot: DebugOverlaySnapshot): void {
   }
 
   for (const remote of snapshot.remotePlayers) {
-    if (remote.currentMap !== snapshot.player.currentMap) {
+    if (remote.currentMap !== 0 && snapshot.player.currentMap !== 0 && remote.currentMap !== snapshot.player.currentMap) {
       continue;
     }
 

@@ -15,6 +15,7 @@ const relayUrl = process.env.SOULSILVER_ONLINE_RELAY_URL ?? "ws://127.0.0.1:3979
 const displayName = process.env.SOULSILVER_ONLINE_DISPLAY_NAME ?? `Player-${process.pid}`;
 const snapshotPath = process.env.SOULSILVER_ONLINE_RAM_SNAPSHOT_PATH;
 const addressMapPath = process.env.SOULSILVER_ONLINE_ADDRESS_MAP_PATH;
+const publishLocalState = process.env.SOULSILVER_ONLINE_PUBLISH_LOCAL_STATE !== "0";
 let debugStateSource: { read(): DebugOverlaySnapshot } = createLocalStateSource();
 
 function createLocalStateSource(): { read(): DebugOverlaySnapshot } {
@@ -37,9 +38,10 @@ function log(message: string): void {
 async function createWindow(): Promise<void> {
   const rendererPath = join(currentDirectory, "../renderer/index.html");
   log(`creating BrowserWindow displayName=${displayName} relayUrl=${relayUrl}`);
+  log(`stateSource=${snapshotPath === undefined || snapshotPath.length === 0 ? "fixture" : "ramSnapshot"} publishLocalState=${publishLocalState}`);
   log(`rendererPath=${rendererPath}`);
 
-  debugStateSource = new MultiplayerDebugStateSource(relayUrl, displayName, createLocalStateSource());
+  debugStateSource = new MultiplayerDebugStateSource(relayUrl, displayName, createLocalStateSource(), { publishLocalState });
 
   const window = new BrowserWindow({
     alwaysOnTop: true,
