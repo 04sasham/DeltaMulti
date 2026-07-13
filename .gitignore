@@ -14,6 +14,7 @@ coverage/
 # Local ROM/research artifacts
 rom/*
 !rom/.gitkeep
+work/
 *.nds
 *.srl
 *.sav
