@@ -53,7 +53,8 @@ function render(snapshot: DebugOverlaySnapshot): void {
   elements.connectionLabel.textContent = formatLabel(snapshot.connection);
   elements.connectionState.dataset.state = snapshot.connection;
   elements.fpsValue.textContent = Math.round(measuredFps || snapshot.fps).toString();
-  elements.sourceValue.textContent = snapshot.source === "ramSnapshot" ? "RAM snapshot" : "Fixture";
+  elements.sourceValue.textContent =
+    snapshot.source === "ramSnapshot" ? "RAM snapshot" : snapshot.source === "spectator" ? "Spectator" : "Fixture";
   elements.updatedValue.textContent = new Date(snapshot.timestamp).toLocaleTimeString();
 
   elements.playerX.textContent = snapshot.player.x.toString();

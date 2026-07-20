@@ -3,7 +3,7 @@ import type { BattleState, FacingDirection, MenuState, MovementState, SaveStateS
 export const DEBUG_STATE_CHANNEL = "debug-state:read";
 
 export type ConnectionState = "fixture" | "connecting" | "disconnected" | "connected";
-export type DebugStateSourceKind = "fixture" | "ramSnapshot";
+export type DebugStateSourceKind = "fixture" | "ramSnapshot" | "spectator";
 
 export interface DebugRemotePlayer {
   readonly peerId: string;

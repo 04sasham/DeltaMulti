@@ -7,6 +7,7 @@ import { DEBUG_STATE_CHANNEL, type DebugOverlaySnapshot } from "./debugStateCont
 import { FixtureDebugStateSource } from "./fixtureDebugStateSource.js";
 import { SnapshotDebugStateSource } from "./snapshotDebugStateSource.js";
 import { MultiplayerDebugStateSource } from "./multiplayerDebugStateSource.js";
+import { StaticDebugStateSource } from "./staticDebugStateSource.js";
 
 const currentDirectory = dirname(fileURLToPath(import.meta.url));
 const logDirectory = resolve(currentDirectory, "../../../../work/local");
@@ -23,6 +24,10 @@ function createLocalStateSource(): { read(): DebugOverlaySnapshot } {
     return addressMapPath === undefined || addressMapPath.length === 0
       ? new SnapshotDebugStateSource({ snapshotPath })
       : new SnapshotDebugStateSource({ addressMapPath, snapshotPath });
+  }
+
+  if (!publishLocalState) {
+    return new StaticDebugStateSource();
   }
 
   return new FixtureDebugStateSource();
