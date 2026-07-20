@@ -17,4 +17,15 @@ Confirmed movement deltas:
 
 Two mirrored candidate pairs were also observed at `1943262/1943270` and `1943286/1943294`. They changed with the same directional pattern, but they are not promoted yet because we have not identified whether they are object copies, script-facing structs, or cached coordinate representations.
 
-Only local player tile `x` and `y` are enabled in the map. Facing, map id, movement state, battle state, menu state, and save state remain omitted until independently verified.
+Confirmed facing decode:
+
+| Direction | Value |
+| --- | ---: |
+| up | 0 |
+| down | 1 |
+| left | 2 |
+| right | 3 |
+
+The promoted facing offset is `2760708`. Mirrored facing candidates were also observed at `2760712`, `2760716`, `2760832`, `2760932`, `2779908`, `3358014`, and `3358018`. They are not promoted until we identify which copies are authoritative.
+
+Local player tile `x`, tile `y`, and `facing` are enabled in the map. Map id, movement state, battle state, menu state, and save state remain omitted until independently verified.

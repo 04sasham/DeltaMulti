@@ -85,15 +85,15 @@ export class SoulSilverStateReader implements StateReader<SoulSilverRuntimeState
     const value = this.readUnsigned(field);
     switch (value) {
       case 0:
-        return known(FacingDirection.Down);
-      case 1:
         return known(FacingDirection.Up);
+      case 1:
+        return known(FacingDirection.Down);
       case 2:
         return known(FacingDirection.Left);
       case 3:
         return known(FacingDirection.Right);
       default:
-        return researchRequired("player facing direction decode", `Unrecognized fixture facing value ${value}.`);
+        return researchRequired("player facing direction decode", `Unrecognized SoulSilver facing value ${value}.`);
     }
   }
 

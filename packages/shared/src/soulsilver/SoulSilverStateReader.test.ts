@@ -97,6 +97,34 @@ describe("SoulSilverStateReader", () => {
     expect(knownValue(state.game.save)).toBe(SaveStateStatus.Idle);
   });
 
+
+  it("decodes verified SoulSilver facing values", () => {
+    const expectedDirections = [
+      FacingDirection.Up,
+      FacingDirection.Down,
+      FacingDirection.Left,
+      FacingDirection.Right,
+    ];
+
+    for (const [rawValue, expectedDirection] of expectedDirections.entries()) {
+      const memory = new FixtureMemoryProvider({
+        addressSpace: AddressSpace.RawMainRamOffset,
+        bytes: Uint8Array.from([rawValue]),
+        name: `facing-${rawValue}`,
+      });
+      const addressMap: SoulSilverAddressMap = {
+        ...unresolvedSoulSilverAddressMap,
+        player: {
+          ...unresolvedSoulSilverAddressMap.player,
+          facing: resolvedAddress(memoryAddress(0), MemoryReadWidth.Uint8),
+        },
+      };
+
+      const state = new SoulSilverStateReader({ addressMap, memory }).readState();
+
+      expect(knownValue(state.player.facing)).toBe(expectedDirection);
+    }
+  });
   it("supports partially resolved maps", () => {
     const memory = new FixtureMemoryProvider({
       addressSpace: AddressSpace.RawMainRamOffset,
